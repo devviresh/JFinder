@@ -46,4 +46,31 @@ public class JobRepo {
     public void addJob(JobPost post){
         jobPosts.add(post);
     }
+
+    public JobPost getJob(int postId) {
+        for(JobPost job: jobPosts){
+            if(job.getPostId() == postId)
+                return job;
+        }
+        return null;
+    }
+
+    public void deleteJob(int postId) {
+        for(JobPost job: jobPosts){
+            if(job.getPostId() == postId)
+                jobPosts.remove(job);
+        }
+
+    }
+
+    public void updateJob(JobPost jobPost) {
+        for(JobPost job: jobPosts){
+            if(job.getPostId() == jobPost.getPostId()) {
+                job.setPostDesc(jobPost.getPostDesc());
+                job.setPostProfile(jobPost.getPostProfile());
+                job.setReqExperience(jobPost.getReqExperience());
+                job.setPostTechStack(jobPost.getPostTechStack());
+            }
+        }
+    }
 }

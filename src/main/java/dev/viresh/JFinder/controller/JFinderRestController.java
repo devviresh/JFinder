@@ -3,19 +3,44 @@ package dev.viresh.JFinder.controller;
 import dev.viresh.JFinder.model.JobPost;
 import dev.viresh.JFinder.service.JobService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@Controller
+@RestController
+@CrossOrigin("http://localhost:3000")
 public class JFinderRestController {
 
     @Autowired
     private JobService jobService;
+
+    @GetMapping("jobposts")
+    public List<JobPost> getAllJobs(){
+        return jobService.getAllJobs();
+    }
+
+    @GetMapping("jobpost/{postId}")
+    public JobPost getJob(@PathVariable("postId") int postId){ //Redundant if only one path variable is present
+        return jobService.getJob(postId);
+    }
+
+    @PostMapping("jobpost")
+    public JobPost addJob(@RequestBody JobPost jobPost){
+        jobService.addJob(jobPost);
+        return jobService.getJob(jobPost.getPostId());
+    }
+
+    @PutMapping("jobpost")
+    public JobPost updateJob(@RequestBody JobPost jobPost){
+        jobService.updateJob(jobPost);
+        return jobService.getJob(jobPost.getPostId());
+    }
+
+    @DeleteMapping("jobpost/{postId}")
+    public String deleteJob(@PathVariable int postId){
+        jobService.deleteJob(postId);
+        return "JobPost is Deleted";
+    }
 
 
 }
