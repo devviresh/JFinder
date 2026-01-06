@@ -42,5 +42,16 @@ public class JFinderRestController {
         return "JobPost is Deleted";
     }
 
+    @GetMapping("jobposts/search/{keyword}")
+    public List<JobPost> searchByKeyword(@PathVariable String keyword){
+        return jobService.searchByKeyword(keyword);
+    }
+
+    @GetMapping("load")
+    public String load(){
+        jobService.load();
+        return "success";
+    }
+
 
 }
